@@ -41,7 +41,7 @@ resource appServiceConfig 'Microsoft.Web/sites/config@2024-04-01' = {
 
 var appServiceOutboundAddresses = split(appService.properties.outboundIpAddresses, ',')
 
-var existingIpRules = [for rule in storageAccount.properties.networkAcls.ipRules: rule.value ]
+var existingIpRules = storageAccount.properties.networkAcls.ipRules
 
 module saIpRules 'updateStorageAccountIpRules.bicep' = {
   params: {
