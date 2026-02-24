@@ -24,7 +24,7 @@ resource storageUpdate 'Microsoft.Storage/storageAccounts@2025-06-01' = {
     networkAcls: {
       defaultAction: 'Deny'
       bypass: 'AzureServices'
-      ipRules: mergedIpRules
+      ipRules: newIpRules
     }
   }
 }
