@@ -9,7 +9,7 @@ resource appServicePlan 'Microsoft.Web/serverfarms@2024-04-01' existing = {
   name: names.appServicePlan
 }
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2024-04-01' existing = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2025-06-01' existing = {
   name: names.storageAccount
 }
 
@@ -43,23 +43,11 @@ var appServiceOutboundAddresses = split(appService.properties.outboundIpAddresse
 
 var existingIpRules = storageAccount.properties.networkAcls.ipRules
 
-var newIpRules = [
-  for ip in appServiceIps: {
-    action: 'Allow'
-    value: ip
-  }
-]
-
-var mergedIpRules = union(existingIpRules, newIpRules)
-
-resource storageUpdate 'Microsoft.Storage/storageAccounts@2024-04-01' = {
-  name: storageAccountName
-  properties: {
-    networkAcls: {
-      defaultAction: 'Deny'
-      bypass: 'AzureServices'
-      ipRules: mergedIpRules
-    }
+module saIpRules 'updateStorageAccountIpRules.bicep' = {
+  params: {
+    appServiceOutboundAddresses: appServiceOutboundAddresses
+    existingIpRules: existingIpRules
+    storageAccountName: names.storageAccount
   }
 }
 
