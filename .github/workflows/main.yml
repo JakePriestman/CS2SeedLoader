@@ -30,7 +30,7 @@ jobs:
           dotnet-version: '8.0.x'
 
       - name: Restore NuGet packages
-        run: dotnet restore src/${{env.PROJECT_NAME}}.sln
+        run: dotnet restore src/${{env.PROJECT_NAME}}.slnx
 
       - name: Build solution
         run: dotnet build src/${{env.PROJECT_NAME}}/${{env.PROJECT_NAME}}.csproj --configuration Release --no-restore
