@@ -8,6 +8,10 @@ on:
       - "README.md"
   workflow_dispatch:
 
+permissions: 
+  id-token: write 
+  contents: read
+
 env:
   AZURE_WEBAPP_NAME: app-cs2seedloader
   AZURE_RESOURCE_GROUP: rg-cs2
