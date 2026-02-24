@@ -1,0 +1,125 @@
+﻿.new-event-confirmation {
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(var(--background-colour-rgb), 0.9);
+}
+
+.new-event-confirmation.show {
+    display: flex;
+}
+
+.new-event-form {
+    position: absolute;
+    background-color: var(--navbar-colour);
+    width: fit-content;
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    box-shadow: var(--shadow-l);
+}
+
+.new-event-form label {
+    padding-top: 0.5em;
+}
+
+.event-id,
+.event-name {
+    margin: 1em;
+    padding: 1em;
+}
+
+.create-event-buttons {
+    display: flex;
+    padding: 1em;
+}
+
+.create-new-event-button,
+.cancel-new-event-button {
+    margin: 1em;
+    padding: 0.5em 0.5em;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1em;
+    margin: 0 1em 1em 1em;
+    box-shadow: var(--shadow-m);
+    color: white;
+    cursor: default;
+}
+
+.create-new-event-button {
+    background-color: var(--submit-colour);
+}
+
+.cancel-new-event-button {
+    background-color: var(--delete-colour);
+}
+
+.create-new-event-button:hover,
+.cancel-new-event-button:hover {
+    transform: scale(1.1);
+    transition: 0.8s ease;
+}
+
+
+.event-form {
+    position: relative;
+    padding: 5em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-y: scroll;
+    max-height: 100vh;
+}
+
+.event {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-bottom: solid 2px var(--foreground-colour);
+    padding-bottom: 1em;
+}
+
+.event h2 {
+    font-size: 40px;
+    text-align: center;
+}
+
+.inputs {
+    display: flex;
+    align-items: center;
+    max-width: 760px;
+    padding: 1em;
+}
+
+.event-button-select {
+    color: white;
+    padding: 1em 1em;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1em;
+    margin: 0 1em 0 1em;
+    box-shadow: var(--shadow-m);
+    cursor: default;
+    background-color: var(--submit-colour);
+}
+
+.event-button-select:hover {
+    transform: scale(1.1);
+    transition: 0.8s ease;
+}
+
+.new-event {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

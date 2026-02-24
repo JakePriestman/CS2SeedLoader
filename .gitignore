@@ -1,0 +1,8 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/.vs
+/src/.vs
+/src/CS2SeedLoader/bin/Debug/net10.0
+/src/CS2SeedLoader/obj
