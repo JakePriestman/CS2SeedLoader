@@ -1,0 +1,88 @@
+﻿@page
+@model CS2SeedLoader.Pages.StageModel
+@{
+    ViewData["Title"] = $"CS2 Seed Loader - {Model.Stage}";
+    Layout = "_Layout";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/stage.css" />
+}
+
+<div class="pickem-container">
+    <div class="navbar">
+        <h2 class="selected-event" id="SelectedEvent" asp-for="SelectedEvent" value=@Model.SelectedEvent>@Model.EventName</h2>
+        <div class="navigation" id="navigation">
+            <a class="overview" asp-page="/Overview">Event Overview</a>
+        </div>
+    </div>
+
+    <div class="pickem-layout">
+        <section class="bracket">
+            <nav class="stage-nav">
+                <a class="stage @(Model.Stage == CS2SeedLoader.Models.Event.Stages.Stage1 ? "active" : "")"
+                   asp-page="/Stage"
+                   asp-route-eventId="@Model.EventId"
+                   asp-route-eventName="@Model.EventName"
+                   asp-route-stage="@CS2SeedLoader.Models.Event.Stages.Stage1">I</a>
+
+                <a class="stage @(Model.Stage == CS2SeedLoader.Models.Event.Stages.Stage2 ? "active" : "")"
+                   asp-page="/Stage"
+                   asp-route-eventId="@Model.EventId"
+                   asp-route-eventName="@Model.EventName"
+                   asp-route-stage="@CS2SeedLoader.Models.Event.Stages.Stage2">II</a>
+
+                <a class="stage @(Model.Stage == CS2SeedLoader.Models.Event.Stages.Stage3 ? "active" : "")"
+                   asp-page="/Stage"
+                   asp-route-eventId="@Model.EventId"
+                   asp-route-eventName="@Model.EventName"
+                   asp-route-stage="@CS2SeedLoader.Models.Event.Stages.Stage3">III</a>
+            </nav>
+
+            <div class="inner-bracket">
+                <div class="teams-section" id="teamSection">
+                    @for (int i = 0; i < 32; i++)
+                    {
+                        <div class="team" id="team@(i)"><img class="team-img" title="@(Model.Teams[i].Name)" src="@($"https://sapickemsplanter.blob.core.windows.net/teamimages/{Model.Teams[i].Logo}").png" /><span class="team-name">@($"{Model.Teams[i].Name}")</span></div>
+                    }
+                </div>
+
+                <div class="seeds-section" id="seedSection">
+                    @for (int i = 0; i < 16; i++)
+                    {
+
+                        <div class="seed-container">
+                            <span class="seed-number">@($"{i+1}.")</span>
+                            <div class="seed" id="seed@(i)">
+
+                                @if (i < Model.Seeds.Count)
+                                {
+                                    var logo = Model.Teams.FirstOrDefault(x => x.Name.Equals(Model.Seeds[i].RowKey, StringComparison.OrdinalIgnoreCase));
+
+                                    <img class="dropped-img" src="@($"https://sapickemsplanter.blob.core.windows.net/teamimages/{logo.Logo}").png" />
+                                    <span class="seed-name">@($"{Model.Seeds[i].RowKey}")</span>
+                                }
+                            </div>
+                            <button class="cross-button"><img class="cross-button-img"src="/Images/cross-button.png" /></button>
+
+                        </div>
+                    }
+                </div>
+
+            </div>
+        </section>
+
+        <form method="post" class="save-form" id="saveForm">
+            <input type="hidden" name="seedsToPost" id="seedsToPost" />
+            <button class="save-button" type="submit" id="saveButton" title="Send New Seeds" asp-page-handler="Seeds" asp-route-eventId="@Model.EventId" asp-route-stage="@Model.Stage" asp-route-eventName="@Model.EventName">Send New Seeds</button>
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/stage.js"></script>
+    <script>
+        const teams = @Html.Raw(Json.Serialize(Model.Teams));
+    </script>
+}

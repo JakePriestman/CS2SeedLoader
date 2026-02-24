@@ -1,0 +1,43 @@
+﻿@page
+@model CS2SeedLoader.Pages.OverviewModel
+@{
+    ViewData["Title"] = $"CS2 Seed Loader - Event Overview";
+    Layout = "_Layout";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/overview.css" />
+}
+
+<div class="new-event-confirmation" id="newEventForm">
+    <form method="post" class="new-event-form">
+        <label for="eventId">Event ID:</label><br>
+        <input type="text" class="event-id" name="eventId" asp-for="NewEventId" />
+        <label for="eventId">Event Name:</label><br>
+        <input type="text" class="event-name" name="eventName" asp-for="NewEventName" />
+        <div class="create-event-buttons">
+            <button class="create-new-event-button" type="submit" asp-page-handler="CreateEvent">Create New Event</button>
+            <a class="cancel-new-event-button" onclick="toggleNewEventForm()">Cancel</a>
+        </div>
+    </form>
+</div>
+
+<div class="pickem-container">
+    <form method="post" class="event-form">
+            @foreach (var eventOption in Model.EventOptions)
+            {
+                <div class="event">
+                    <h2>@eventOption.Text</h2>
+                    <div class="inputs">
+                        <button class="event-button-select" type="submit" name="SelectedEvent" value="@eventOption.Value" asp-page-handler="ChooseEvent">Choose Event</button>
+                    </div>
+                </div>
+            }
+    </form>
+
+    <div class="new-event"> <a class="event-button-select" onclick="toggleNewEventForm()">Add New Event</a> </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/overview.js"></script>
+}
