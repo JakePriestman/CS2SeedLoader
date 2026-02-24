@@ -48,6 +48,10 @@ module saIpRules 'updateStorageAccountIpRules.bicep' = {
     appServiceOutboundAddresses: appServiceOutboundAddresses
     existingIpRules: existingIpRules
     storageAccountName: names.storageAccount
+    kind: storageAccount.kind
+    sku: {
+      name: storageAccount.sku.name
+    }
   }
 }
 
