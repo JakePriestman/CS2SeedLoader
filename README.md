@@ -13,7 +13,7 @@
 ## 🧠 Overview
 
 **CS2SeedLoader** is my personal project to build a **Razor Pages web app** that lets me create and manage **Counter-Strike 2 Major Seeds**.  
-The goal is to be able to easily add new events and set-up the seedings so that my PickemsPlanter](https://github.com/JakePriestman/PickemsPlanter) can use the seeds for the simulator it implements.
+The goal is to be able to easily add new events and set-up the seedings so that my [PickemsPlanter](https://github.com/JakePriestman/PickemsPlanter) can use the seeds for the simulator it implements.
 
 ---
 
