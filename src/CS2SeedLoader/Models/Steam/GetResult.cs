@@ -2,5 +2,5 @@
 
 public class GetResult<T>
 {
-	public T Result { get; init; }
+	public T? Result { get; init; }
 }

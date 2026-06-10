@@ -52,7 +52,7 @@ public class OverviewModel(IEventTableService eventTableService) : PageModel
 	{
 		var events = await eventTableService.GetAllEventsAsync();
 
-		EventOptions = [.. events.Select(x => new SelectListItem
+		EventOptions = [.. events.Where(x => !x.Disabled).Select(x => new SelectListItem
 		{
 			Text = x.Name,
 			Value = x.Id
