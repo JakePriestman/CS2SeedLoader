@@ -25,7 +25,8 @@ namespace CS2SeedLoader.Services
 				var eventModel = new Event
 				{
 					Id = item.RowKey,
-					Name = item.Name
+					Name = item.Name,
+					Disabled = item.Disabled
 				};
 
 				results.Add(eventModel);
@@ -40,7 +41,8 @@ namespace CS2SeedLoader.Services
 			{
 				PartitionKey = "Event",
 				RowKey = eventId,
-				Name = eventName
+				Name = eventName,
+				Disabled = false
 			};
 
 			await _client.UpsertEntityAsync(newEvent);

@@ -57,9 +57,9 @@
 
                                 @if (i < Model.Seeds.Count)
                                 {
-                                    var logo = Model.Teams.FirstOrDefault(x => x.Name.Equals(Model.Seeds[i].RowKey, StringComparison.OrdinalIgnoreCase));
+                                    var logo = Model.Teams.FirstOrDefault(x => x.Name!.Equals(Model.Seeds[i].RowKey, StringComparison.OrdinalIgnoreCase));
 
-                                    <img class="dropped-img" src="@($"https://sacs2.blob.core.windows.net/teamimages/{logo.Logo}").png" />
+                                    <img class="dropped-img" src="@($"https://sacs2.blob.core.windows.net/teamimages/{logo!.Logo}").png" />
                                     <span class="seed-name">@($"{Model.Seeds[i].RowKey}")</span>
                                 }
                             </div>

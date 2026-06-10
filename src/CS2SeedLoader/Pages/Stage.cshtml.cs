@@ -39,7 +39,7 @@ namespace CS2SeedLoader.Pages
 
 			List<string> imageNames = [.. JsonSerializer.Deserialize<List<string>>(seedsToPost)!.Select(x => x.Replace(".png", ""))];
 
-			IEnumerable<Team> teams = Teams.Where(x => imageNames.Contains(x.Logo));
+			IEnumerable<Team> teams = Teams.Where(x => imageNames.Contains(x.Logo!));
 
 			Seeds = [];
 
@@ -54,7 +54,7 @@ namespace CS2SeedLoader.Pages
 					Seeds.Add(new Seed 
 					{ 
 						PartitionKey = EventId, 
-						RowKey = team.Name,
+						RowKey = team.Name!,
 						Rank = i + 1
 					});
 				} 
@@ -74,7 +74,7 @@ namespace CS2SeedLoader.Pages
 		{
 			var layout = steamAPI.GetTournamentLayoutAsync(EventId);
 
-			Teams = [.. layout.Result.Result.Teams];
+			Teams = [.. layout.Result.Result!.Teams];
 		}
 
 		private async Task LoadSeedsInStageAsync()
