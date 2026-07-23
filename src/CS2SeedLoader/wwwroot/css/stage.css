@@ -1,12 +1,15 @@
 ﻿.navbar {
     position: relative;
-    background-color: var(--navbar-colour);
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
     display: flex;
     align-items: center;
     border-radius: 50px;
     margin: 1rem;
     box-shadow: var(--shadow-m);
-} 
+}
 
 .selected-event {
     display: flex;
@@ -115,12 +118,13 @@
     height: fit-content;
     gap: 1em;
     border-radius: 10px;
-    background-color: var(--background-colour);
+    background: rgba(var(--background-colour-rgb), 0.4);
+    border: 1px solid var(--glass-border);
     box-shadow: var(--shadow-m);
 }
 
 .team {
-    background-color: var(--navbar-colour);
+    background: var(--foreground-colour);
     height: 50px;
     border-radius: inherit;
     padding: 0.5em 1em;
@@ -130,6 +134,34 @@
     justify-content: center;
     align-items: center;
     box-shadow: var(--shadow-s);
+    transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.team[disabled] {
+    cursor: not-allowed;
+    pointer-events: none;
+    background: rgba(var(--background-colour-rgb), 0.4);
+}
+
+.team[disabled] .team-img {
+    opacity: 0.25;
+    filter: brightness(8%);
+}
+
+.team[disabled] .team-name {
+    color: var(--disabled-colour);
+    opacity: 0.5;
+}
+
+@media (hover: hover) {
+    .team:not([disabled]):hover {
+        box-shadow: var(--shadow-s), 0 0 0 1px rgba(75, 156, 226, 0.5);
+    }
+
+    .team:not([disabled]):hover .team-img {
+        transform: scale(1.15);
+        transition: 0.2s ease;
+    }
 }
 
 .team-name {
@@ -142,7 +174,8 @@
 .seeds-section {
     box-shadow: var(--shadow-m);
     border-radius: 10px;
-    background-color: var(--background-colour);
+    background: rgba(var(--background-colour-rgb), 0.4);
+    border: 1px solid var(--glass-border);
 }
 
 .seed-container {
@@ -156,10 +189,24 @@
     display: flex;
     align-items: center;
     width: 200px;
-    border: dashed 2px var(--foreground-colour);
+    background: rgba(var(--background-colour-rgb), 0.3);
+    border: 1px solid var(--glass-border);
     border-radius: 5px;
     box-shadow: var(--shadow-m);
     height: 45px;
+    cursor: default;
+    transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.2s ease;
+}
+
+.seed:has(.dropped-img) {
+    cursor: grab;
+}
+
+@media (hover: hover) {
+    .seed:has(.dropped-img):hover {
+        transform: translateX(4px);
+        box-shadow: var(--shadow-m), 0 0 0 1px rgba(75, 156, 226, 0.4);
+    }
 }
 
 .dropped-img {
@@ -216,7 +263,8 @@
     object-fit: contain;
 }
 
-.team-img.dragging {
+.team-img.dragging,
+.dropped-img.dragging {
     position: absolute;
     cursor: grabbing;
     padding: 0;
@@ -246,4 +294,35 @@
 .save-button:hover {
     transform: scale(1.1);
     transition: 0.8s ease;
+}
+
+.buttons {
+    position: absolute;
+    bottom: 1em;
+    left: 1em;
+    display: flex;
+    align-items: center;
+}
+
+.clear-all-picks {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    background-color: transparent;
+    border: none;
+}
+
+.clear-all-picks img {
+    width: 100%;
+    height: auto;
+    filter: brightness(0) invert(1);
+    opacity: 0.5;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.clear-all-picks:hover img {
+    opacity: 1;
+    transform: scale(1.1);
+    cursor: pointer;
 }
