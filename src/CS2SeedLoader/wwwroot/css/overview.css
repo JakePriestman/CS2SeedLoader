@@ -6,7 +6,9 @@
     display: none;
     justify-content: center;
     align-items: center;
-    background-color: rgba(var(--background-colour-rgb), 0.9);
+    background-color: rgba(var(--background-colour-rgb), 0.7);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
 }
 
 .new-event-confirmation.show {
@@ -15,14 +17,17 @@
 
 .new-event-form {
     position: absolute;
-    background-color: var(--navbar-colour);
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--glass-border);
     width: fit-content;
     height: fit-content;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    border-radius: 10px;
+    border-radius: 20px;
     box-shadow: var(--shadow-l);
 }
 
@@ -84,8 +89,20 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    border-bottom: solid 2px var(--foreground-colour);
-    padding-bottom: 1em;
+    background: var(--glass-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 1.5em;
+    margin-bottom: 1em;
+    box-shadow: var(--shadow-m);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.event:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-l);
 }
 
 .event h2 {
@@ -101,20 +118,22 @@
 }
 
 .event-button-select {
-    color: white;
+    color: rgba(160, 215, 148, 0.9);
     padding: 1em 1em;
-    border: none;
-    border-radius: 10px;
+    border: 1px solid rgba(64, 112, 60, 0.4);
+    border-radius: 50px;
     font-size: 1.1em;
     margin: 0 1em 0 1em;
     box-shadow: var(--shadow-m);
     cursor: default;
-    background-color: var(--submit-colour);
+    background: rgba(64, 112, 60, 0.15);
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .event-button-select:hover {
-    transform: scale(1.1);
-    transition: 0.8s ease;
+    background: rgba(64, 112, 60, 0.3);
+    border-color: rgba(64, 112, 60, 0.7);
+    transform: scale(1.05);
 }
 
 .new-event {
